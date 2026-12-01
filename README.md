@@ -13,4 +13,6 @@ kind create cluster --config manifests/00-setup/kind-cluster.yaml   # start
 kind delete cluster --name learn                                     # wipe & start over anytime
 ```
 
+Progress log: [PROGRESS.md](PROGRESS.md)
+
 Tools: `kubectl` v1.37.3, `kind` v0.33.0 (in `~/.local/bin`), Docker.
