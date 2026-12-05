@@ -105,11 +105,34 @@ Use `kubectl get svc` for Kubernetes service ports and EndpointSlices for their 
 
 ## Restart after a reboot or reset the lab
 
-Check Docker and wait for the existing nodes to come back. Then restart any port-forwards you need.
+The cluster survives a reboot or a Docker restart: its nodes are Docker containers, and their data stays on disk. The containers often stay stopped, though. Then `kubectl` fails with `connection refused` on `127.0.0.1:<port>`, and `docker ps -a` shows the `learn-*` nodes as `Exited` (observed 2026-12-06).
+
+**Containers stopped (usual after a reboot):** start them again. Don't run `kind create`. It fails with "node(s) already exist", and deleting and recreating the cluster would lose every deployed app.
 
 ```bash
-sudo systemctl start docker.service
+sudo systemctl start docker.service        # skip if Docker starts on boot
+docker ps -a --filter name=learn           # learn-control-plane, learn-worker, learn-worker2
+docker start learn-control-plane learn-worker learn-worker2
 kubectl --context kind-learn wait --for=condition=Ready nodes --all --timeout=180s
+kubectl --context kind-learn get pods -A   # apps come back on their own
 ```
 
-To start over, run `kind delete cluster --name learn` and repeat the cluster creation step. Deleting the cluster removes its workloads and data stored on the kind nodes.
+Port-forwards don't survive a restart. Run them again for the apps you need (the table in step 4 lists the ports):
+
+```bash
+cd ~/Work/RPaaS && make port-forward          # 8101
+cd ~/Work/PGaas && make port-forward          # 8102
+cd ~/Work/vault-manager && make port-forward  # 8103
+cd ~/Work/TaskManager && make port-forward    # 8104
+kubectl --context kind-learn -n red-skull port-forward svc/red-skull 8091:80
+```
+
+**Cluster gone (`kind get clusters` prints nothing):** create it from this repo's config, `manifests/00-setup/kind-cluster.yaml`. Don't use Red Skull's `deploy/kind-cluster.yaml`, which lacks the 30080 mapping. Then redeploy the apps with the `make deploy` loop in the [company playbook](../company-playbook.md#61-once-day-zero-setup).
+
+| Situation | Command |
+|---|---|
+| Nodes `Exited` after a reboot | `docker start learn-control-plane learn-worker learn-worker2` |
+| No cluster at all | `kind create cluster --config manifests/00-setup/kind-cluster.yaml`, then `make deploy` per app |
+| Start over on purpose | `kind delete cluster --name learn`, then create it again |
+
+Deleting the cluster removes its workloads and data stored on the kind nodes.

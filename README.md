@@ -19,9 +19,12 @@ Hands-on Kubernetes notes, one lesson at a time, on a local 3-node [kind](https:
 On a new machine, follow the [fresh Linux setup guide](docs/fresh-linux-setup.md).
 
 ```bash
-kind create cluster --config manifests/00-setup/kind-cluster.yaml   # start
+kind create cluster --config manifests/00-setup/kind-cluster.yaml   # create (only if `kind get clusters` is empty)
+docker start learn-control-plane learn-worker learn-worker2          # after a reboot: the cluster exists, nodes are stopped
 kind delete cluster --name learn                                     # wipe & start over anytime
 ```
+
+After a reboot, see [Restart after a reboot](docs/fresh-linux-setup.md#restart-after-a-reboot-or-reset-the-lab). Port-forwards need to be run again.
 
 Progress log: [PROGRESS.md](PROGRESS.md)
 
