@@ -12,6 +12,8 @@ Hands-on Kubernetes notes, one lesson at a time, on a local 3-node [kind](https:
 |---|------------|-----------|
 | 01 | [My four apps on kind](case-studies/01-my-four-apps-on-kind.md) | namespaces, Deployments vs StatefulSets, Services, ConfigMaps/Secrets, PVCs, probes, init containers, four real failures |
 
+**Company playbook:** [company-playbook.md](company-playbook.md): every project I have, run together as one small software company: who uses what, the port map, booting it all, shipping a service end to end, runbooks and the gaps still to close.
+
 ## Lab
 
 ```bash
