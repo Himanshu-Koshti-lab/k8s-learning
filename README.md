@@ -6,6 +6,12 @@ Hands-on Kubernetes notes, one lesson at a time, on a local 3-node [kind](https:
 |---|--------|-----------|
 | 00 | [Setup & architecture](lessons/00-setup-and-architecture.md) | control plane vs nodes, desired state, reconcile loop |
 
+**Case studies:** real deployments to revisit as the lessons go on.
+
+| # | Case study | Key ideas |
+|---|------------|-----------|
+| 01 | [My four apps on kind](case-studies/01-my-four-apps-on-kind.md) | namespaces, Deployments vs StatefulSets, Services, ConfigMaps/Secrets, PVCs, probes, init containers, four real failures |
+
 ## Lab
 
 ```bash
