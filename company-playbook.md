@@ -259,10 +259,10 @@ Each project picked its own default ports, so not everything can run on its own 
 
 | Port | Wanted by |
 |---|---|
-| **8080** | Jenkins (ultron) · RPaaS's ServiceNow mock (Docker mode) · vault-manager backend · TaskManager · parallel-batch-monitor · data-ui |
+| **8080** | Jenkins (ultron) · RPaaS's ServiceNow mock (Docker mode; moved to 8088 locally, see below) · vault-manager backend · TaskManager · parallel-batch-monitor · data-ui |
 | **8081** | Nexus (ultron) · platform-docs' recommended Spring Boot app port |
 | **3000** | Grafana · gitea-local |
-| **4000** | RPaaS in dev mode · the `rpaastest-app-1` container that's running now |
+| **4000** | RPaaS in dev mode · RPaaS's Docker `app` profile |
 | **5432** | RPaaS Docker Postgres · parallel-batch-monitor's suggested Postgres |
 
 ### 5.2 The fix: "company mode"
@@ -772,7 +772,7 @@ so the company and the k8s course grow together.
 
 | # | Gap | Why it matters | Fix | Lesson |
 |---|---|---|---|---|
-| 1 | **Ports clash across projects** | Can't switch everything on at once | Company mode ([§5.2](#52-the-fix-company-mode)); move Gitea to 3030; stop `rpaastest-app-1` | — |
+| 1 | **Ports clash across projects** | Can't switch everything on at once | Company mode ([§5.2](#52-the-fix-company-mode)); move Gitea to 3030; ServiceNow mock on 8088 in Docker mode | — |
 | 2 | **No path from Nexus to kind** | Images reach the cluster by `kind load`, not from the registry Jenkins pushed to, so "what's running" isn't tied to "what was built" | Connect Nexus to the `kind` Docker network and add a containerd registry mirror in the kind config (kind's *local registry* recipe); then `image: …@sha256:` in manifests | 01, 09 |
 | 3 | **No metrics from the apps; monitoring can't see the cluster** | Grafana shows only the laptop. None of the Spring apps exposes `/actuator/prometheus` (PGaas has `metrics` only), RPaaS has no `/metrics`; Prometheus in Docker can't reach ClusterIP Services; Alloy reads Docker container logs, not pod logs | Add `micrometer-registry-prometheus` / `prom-client` per platform-docs; then either run Prometheus + Loki **in** the cluster (kube-prometheus-stack via Helm) or expose a scrape endpoint through NodePort 30080 | 04, 09 |
 | 4 | **PGaas only watches its own demo DB** | The DB console doesn't show the company's databases | `pgaas-servers.yml` as a Secret + read-only role in each app DB ([§7 step 3](#step-3--database-postgres-statefulset--pgaas)) | 03 |
@@ -806,7 +806,8 @@ Small things noticed while reading every repo. None is urgent; each is a five-mi
 
 | Where | What | Suggestion |
 |---|---|---|
-| `rpaastest-app-1` container | RPaaS's Docker `app` profile is still running on :4000 (3 h), alongside RPaaS in kind | `cd ~/Work/RPaaS && docker compose --profile app down` if you don't need it |
+| ~~`rpaastest-app-1` container~~ | ✅ fixed 2026-12-05: a leftover test copy of RPaaS on :4000 whose Postgres and ServiceNow were gone, so sign-in failed. Removed it; the Docker stack was stopped as well, so RPaaS now runs only in kind (8101). Its old data stays in the volumes `rpaas_postgres-data` and `rpaas_servicenow-data` | — |
+| RPaaS Docker mode | Its ServiceNow mock publishes host port 8080, which Jenkins uses | a local, git-excluded `~/Work/RPaaS/docker-compose.override.yml` publishes it on **8088** instead; the app still reaches it as `servicenow:8080` |
 | platform-docs | Branch `docs/code-per-platform` has a commit (`f1be5c1 Split code into one folder per platform`) that is pushed but not on `main`, with no open PR | open a PR or delete the branch |
 | platform-docs | Port map and onboarding still describe Docker mode (RPaaS on 4000, vault on 8085, app on **8081**, which Nexus now uses) | add a "company mode / Kubernetes" section pointing here |
 | ultron | Lives in `~/local-delivery-lab`, not `~/Work`, and is checked out on `fix/review-issues` with no open PR | open the PR, or merge; consider moving it next to the others |
