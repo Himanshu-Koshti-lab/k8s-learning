@@ -16,6 +16,8 @@ Hands-on Kubernetes notes, one lesson at a time, on a local 3-node [kind](https:
 
 ## Lab
 
+On a new machine, follow the [fresh Linux setup guide](docs/fresh-linux-setup.md).
+
 ```bash
 kind create cluster --config manifests/00-setup/kind-cluster.yaml   # start
 kind delete cluster --name learn                                     # wipe & start over anytime
