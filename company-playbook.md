@@ -301,8 +301,8 @@ mode**: use one at a time while working on that app, then `make deploy` it back 
 
 ### 6.1 Once: day-zero setup
 
-Already done on this laptop, listed so it can be repeated on a new machine. Red Skull's README is the
-fresh-machine guide (Docker, kubectl, kind, inotify limits).
+Follow the [fresh Linux setup guide](docs/fresh-linux-setup.md) to install Docker, kubectl, and kind.
+If you already created the lab cluster, continue with the application setup below.
 
 ```bash
 # 1. The cluster (skip if `kubectl get nodes` shows 3 Ready nodes)
