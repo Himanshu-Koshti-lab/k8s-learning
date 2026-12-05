@@ -8,6 +8,7 @@ Log of what was covered and when, so any session (me or Claude) can pick up wher
   scale → rolling update → rollback
 - **Open items:** answer the 3 "Check yourself" questions from lesson 00 (not yet answered)
 - **Revisit:** [case study 01](case-studies/01-my-four-apps-on-kind.md) after lessons 01–05; its "Check yourself" is open too
+- **Company playbook:** [company-playbook.md](company-playbook.md) lists 13 gaps, each tied to a lesson (§12). Quick wins that need no new lesson: PGaas watching the RPaaS and vault databases (gap 4), the port clashes (gap 1)
 - **Lab state:** kind cluster `learn` (1 control-plane + 2 workers). If it's gone:
   `kind create cluster --config manifests/00-setup/kind-cluster.yaml`
 
@@ -17,6 +18,7 @@ Log of what was covered and when, so any session (me or Claude) can pick up wher
 |------|--------|-------|--------|-------|
 | 2026-12-01 | 00 | [Setup & architecture](lessons/00-setup-and-architecture.md) | ✅ done | Installed kubectl v1.37.3 + kind v0.33.0; 3-node cluster; saw nodes `NotReady` → `Ready` once CNI started (first reconcile loop). Check-yourself questions pending. |
 | 2026-12-05 | CS 01 | [My four apps on kind](case-studies/01-my-four-apps-on-kind.md) | ✅ done | Case study, not a lesson: RPaaS, PGaas, Vault Manager and TaskManager running in `learn`. Manifests live in each app's repo (`deploy/`). Revisit after lessons 01–05. |
+| 2026-12-05 | Doc | [Company playbook](company-playbook.md) | ✅ done | Every project reviewed and mapped onto one small company: teams and roles, port map without clashes (apps in kind on 8091/8101–8104, Jenkins/Nexus/monitoring in Docker), shipping a service end to end, runbooks, backups (tested on the live cluster), 13 gaps tied to the roadmap. |
 
 ## Roadmap
 
